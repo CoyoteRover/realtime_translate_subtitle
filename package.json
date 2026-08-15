@@ -1,0 +1,29 @@
+{
+  "name": "voice-subtitle",
+  "productName": "实时字幕翻译",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.renderer.json",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && cross-env ELECTRON_BUILDER_CACHE=D:/AI_Made/Voice/.cache/electron-builder electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.1",
+    "cross-env": "^10.1.0",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,81 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+}
+
+#drag-handle {
+  display: none;
+  -webkit-app-region: drag;
+  text-align: center;
+  color: #fff;
+  background: rgba(64, 128, 255, 0.9);
+  font-size: 13px;
+  padding: 5px 0;
+  cursor: move;
+  user-select: none;
+}
+
+body.drag-mode #drag-handle {
+  display: block;
+}
+
+#subtitle-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+body.drag-mode #subtitle-root {
+  height: calc(100vh - 27px);
+  outline: 1px dashed rgba(255, 255, 255, 0.6);
+}
+
+.line {
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+/* 历史句：小字号、淡显 */
+.line.history {
+  font-size: 0.72em;
+  opacity: 0.55;
+}
+
+.source {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 中间结果灰显 */
+.source.interim {
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.trans {
+  color: #ffd54a;
+}
+
+/* 增量译文（中间结果）灰显 */
+.trans.interim {
+  opacity: 0.6;
+}
+
+/* 翻译开关关闭时隐藏所有译文行 */
+body.no-translation .trans {
+  display: none;
+}

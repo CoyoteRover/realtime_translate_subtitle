@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>实时字幕翻译</title>
+    <link rel="stylesheet" href="./control.css" />
+  </head>
+  <body>
+    <h1>实时字幕翻译</h1>
+
+    <section>
+      <h2>连接</h2>
+      <label class="field">
+        <span>百炼 API Key</span>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      </label>
+      <div class="row">
+        <button id="testBtn" type="button">测试连接</button>
+        <span id="testResult" class="hint"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>语言</h2>
+      <label class="field">
+        <span>源语言</span>
+        <select id="sourceLang"></select>
+      </label>
+      <label class="field">
+        <span>目标语言</span>
+        <select id="targetLang"></select>
+      </label>
+      <label class="field">
+        <span>翻译引擎</span>
+        <select id="translationEngine">
+          <option value="livetranslate">实时同传（LiveTranslate，边听边译）</option>
+          <option value="qwenmt">qwen-mt（整句翻译 + 中间结果节流重译）</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <h2>开关</h2>
+      <label class="check">
+        <input id="recognitionEnabled" type="checkbox" />
+        <span>识别（关闭后停止采集与识别）</span>
+      </label>
+      <label class="check">
+        <input id="translationEnabled" type="checkbox" />
+        <span>翻译（关闭后浮窗只显示原文）</span>
+      </label>
+    </section>
+
+    <section>
+      <h2>识别参数</h2>
+      <label class="field">
+        <span>VAD 静音时长：<b id="vadSilenceVal"></b> ms</span>
+        <input id="vadSilenceMs" type="range" min="400" max="2000" step="50" />
+      </label>
+      <label class="field">
+        <span>VAD 灵敏度：<b id="vadThresholdVal"></b></span>
+        <input id="vadThreshold" type="range" min="0" max="1" step="0.05" />
+      </label>
+      <label class="field">
+        <span>ASR 模型</span>
+        <select id="asrModel"></select>
+      </label>
+      <label class="field">
+        <span>同传模型</span>
+        <select id="ltModel"></select>
+      </label>
+      <label class="field">
+        <span>翻译模型</span>
+        <select id="mtModel"></select>
+      </label>
+      <div class="hint">模型列表在“测试连接”成功后自动获取，仅列出与本应用协议兼容的模型</div>
+    </section>
+
+    <section>
+      <h2>显示</h2>
+      <label class="field">
+        <span>字号：<b id="fontSizeVal"></b> px</span>
+        <input id="fontSize" type="range" min="16" max="48" step="1" />
+      </label>
+      <label class="field">
+        <span>浮窗透明度：<b id="opacityVal"></b></span>
+        <input id="overlayOpacity" type="range" min="0.2" max="1" step="0.05" />
+      </label>
+      <label class="check">
+        <input id="dragMode" type="checkbox" />
+        <span>拖动模式（开启后可拖动浮窗调整位置）</span>
+      </label>
+    </section>
+
+    <section>
+      <h2>运行</h2>
+      <div class="row">
+        <button id="startBtn" type="button">开始</button>
+        <button id="stopBtn" type="button" disabled>停止</button>
+      </div>
+      <div id="status" class="status">已停止</div>
+    </section>
+
+    <script type="module" src="./control.ts"></script>
+  </body>
+</html>
